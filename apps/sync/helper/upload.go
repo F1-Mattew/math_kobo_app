@@ -23,6 +23,7 @@ const (
 // Nickel opens. Nor is Sync's own data folder, which holds the token.
 var sources = []struct{ dir, name string }{
 	{"mathlab/data", "mathlab"},
+	{"mathbook/data", "mathbook"}, // Math Workbook, the archive: people still write in it
 	{"inkapp/data", "inkapp"},
 	{"inkapp/chess/data", "chess"},
 }
