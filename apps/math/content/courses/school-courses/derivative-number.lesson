@@ -3,54 +3,156 @@
 id: derivative-number
 title: Lesson: the derivative at a point and the tangent
 summary: Rate of change, f′(a) as a limit, equation of the tangent
-minutes: 15
+minutes: 22
 
-== read
-title: Rate of change
-Between $a$ and $a + h$, the **rate of change** of $f$ is
-$$\frac{f(a + h) - f(a)}{h}$$
-It is the slope of the line through the points of the curve at $a$ and at $a + h$ (a *secant*).
+== read speed
+title: A question of speed
+A cyclist sets off. After $t$ seconds, they have covered $t^2$ metres. The table below shows it: they go faster and faster.
 
-== steps
-title: Method: $f(x) = x^2$ near $a = 3$
-- $f(3 + h) = 9 + 6h + h^2$ and $f(3) = 9$.
-- Rate of change: $\frac{6h + h^2}{h} = 6 + h$.
-- When $h$ gets closer and closer to $0$, $6 + h$ gets closer to $6$.
-- So the derivative of $f$ at $3$ is $f'(3) = 6$.
+What does their speedometer show **at the instant** $t = 3$?
 
-== read
-title: Definition
-When the rate of change gets closer and closer to a number $L$ as $h$ tends to $0$, $f$ is **differentiable** at $a$ and $f'(a) = L$:
+The whole idea of a derivative is in this question. You need no formula to answer it.
+figure:
+  boxes 1 1 1 1 1 | 1 1
+  left time (s) | metres
+  cells 0 | 1 | 2 | *3 | 4 | 0 | 1 | 4 | *9 | 16
+  height 260
+
+== number average
+q: Between $t = 3$ and $t = 4$, they go from $9$ m to $16$ m. What is their average speed, in metres per second?
+answer: 7
+hint: Speed = distance covered divided by the time taken.
+hint: They covered $16 - 9$ metres, in $1$ second.
+why: $\frac{16 - 9}{4 - 3} = 7$ m/s. But this is an average: they rode a little slower at the start of that second, a little faster at the end.
+
+== steps closer
+title: Make the time shorter
+- From $3$ to $4$ s: they cover $7$ m in $1$ s. Average speed: $7$.
+- From $3$ to $3.1$ s: $3.1^2 = 9.61$. They cover $0.61$ m in $0.1$ s. Average speed: $\frac{0.61}{0.1} = 6.1$.
+- From $3$ to $3.01$ s: $3.01^2 = 9.0601$. Average speed: $\frac{0.0601}{0.01} = 6.01$.
+- The results are $7$, then $6.1$, then $6.01$. They get closer to $6$.
+- At the instant $3$, the speedometer shows $6$ m/s. This $6$ is the **derivative** at $3$. We write $f'(3) = 6$.
+
+== read not-zero
+title: Why not a time of zero?
+In $0$ seconds, they cover $0$ metres. We would have to compute $\frac{0}{0}$, which means nothing.
+
+So we use a trick. We take a time that is **small, but never zero**, and we look at which number the results get close to.
+
+This is exactly what "$h$ tends to $0$" means: $h$ is the time taken, and we make it as small as we like.
+
+== play zoom
+title: The same thing on a drawing
+q: When you climb from $A$ to $B$, the slope of the line is the average speed. Drag $B$ towards $A$. Does the slope get close to a number?
+lab: secant
+
+== read 1
+title: With letters: the rate of change
+We start at $a$ and move forward by a small step $h$.
+- $f(a)$ is the height at the start, $f(a + h)$ the height at the end.
+- $f(a + h) - f(a)$: how much we went **up**.
+- $h$: how much we went **forward**.
+$$\frac{f(a + h) - f(a)}{h} = \frac{\text{up}}{\text{forward}}$$
+It is simply a slope: that of the line through the two points. We call it the **rate of change**.
+figure:
+  axes 0 2.6 0 5
+  curve x^2
+  line -2 3
+  point 1 1 start
+  point 2 4 end
+  height 380
+
+== steps 2
+title: Method: $f(x) = x^2$ at $a = 3$, with $h$
+- Start: $f(3) = 9$.
+- End: $f(3 + h) = (3 + h)^2 = 9 + 6h + h^2$. This is the square of a sum: the $6h$ comes from $2 \times 3 \times h$.
+- We went up by $9 + 6h + h^2 - 9 = 6h + h^2$.
+- We divide each piece by $h$: $\frac{6h}{h} + \frac{h^2}{h} = 6 + h$.
+- We check: $h = 1$ gives $7$, $h = 0.1$ gives $6.1$. These are the speeds of the cyclist.
+- When $h$ tends to $0$, $6$ is left. So $f'(3) = 6$.
+
+== read 3
+title: Reading the definition
 $$f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}$$
-$f'(a)$ is the slope of the **tangent** to the curve at the point where $x = a$.
+It looks frightening, but it tells what you have just done:
+- the fraction: how much we went up, divided by how much we went forward;
+- $\lim_{h \to 0}$: the number we get close to when the step $h$ shrinks;
+- $f'(a)$, read "$f$ prime of $a$": the name of that number.
 
-== read
+When this number exists, we say that $f$ is **differentiable** at $a$.
+
+== choice meaning
+q: For $f(x) = x^2$, we found $f'(3) = 6$. What does this $6$ mean?
+- [ ] At $x = 3$, the curve is at height $6$
+- [x] At $x = 3$, the curve climbs at the rate of $6$ for $1$
+- [ ] The curve climbs by $6$ between $0$ and $3$
+hint: Think of the speedometer: it gives a speed, not a distance.
+why: The height is $f(3) = 9$. The derivative is a **rate**: if we carried on straight ahead, we would climb by $6$ while moving forward by $1$.
+
+== read 4
 title: The tangent
+Look at a smooth curve from very close: it looks like a straight line. This line is the **tangent**.
+- It goes through the point $A$ of the curve, at height $f(a)$.
+- Its slope is $f'(a)$.
+
+On the drawing, $a = 3$ and the tangent climbs by $2$ when we move forward by $1$: $f'(3) = 2$.
 figure:
   axes 0 5 0 6
   xlabel x
   ylabel y
   curve (x-2)^2 + 1
   tangent (x-2)^2 + 1 at 3
-The tangent at $A(a, f(a))$ is the line through $A$ with slope $f'(a)$. Its equation is
-$$y = f'(a)(x - a) + f(a)$$
+  point 3 2 A
+  height 400
 
-== steps
-title: Method: tangent to $f(x) = x^2$ at $a = 3$
-- $f(3) = 9$ and $f'(3) = 6$ (computed above).
-- $y = 6(x - 3) + 9$.
-- $y = 6x - 9$.
+== lab touch
+q: Turn the line until it touches the curve at $A$ without crossing it there.
+lab: tangent
+hint: Look at both sides of $A$: the line must follow the curve on both sides.
+why: When the line and the curve go in the same direction at $A$, the slope of the line is $f'(a)$.
 
-== choice
+== read signs
+title: The sign tells the movement
+- $f'(a) > 0$: at this point, the curve goes **up**.
+- $f'(a) < 0$: it goes **down**.
+- $f'(a) = 0$: it is **flat**. The tangent is horizontal.
+
+And the further $f'(a)$ is from $0$, the steeper it is. A slope of $-5$ is a much steeper way down than a slope of $-1$.
+
+== choice 6
 q: At the lowest point of a smooth bowl-shaped curve, the tangent is...
-- [ ] going up, so $f'(a) > 0$
-- [ ] going down, so $f'(a) < 0$
+- [ ] rising, so $f'(a) > 0$
+- [ ] falling, so $f'(a) < 0$
 - [x] horizontal, so $f'(a) = 0$
 - [ ] vertical
-why: At the bottom the curve stops going down and starts going up: the tangent is flat.
+hint: Put a marble at the bottom of a bowl. Why does it stop rolling?
+why: At the bottom, the curve stops going down and starts going up: the tangent is flat.
 
-== read
-title: Go further
-Set 1 computes rates of change and reads slopes of tangents on graphs. Set 2 computes derivatives from the definition and writes tangents.
+== read equation
+title: Where the equation of the tangent comes from
+We want the height $y$ of the tangent above any $x$.
+- We start at the point $A$, at height $f(a)$.
+- We move forward by $x - a$.
+- For each step of $1$, we climb by $f'(a)$. So we climb by $f'(a) \times (x - a)$.
+$$y = f'(a)(x - a) + f(a)$$
+Slope times distance forward, plus starting height. Nothing to learn by heart: it is a line.
 
-In French, on Yvan Monka's site **maths-et-tiques.fr**: *Cours par thème › Fonctions, suites › Dérivation*.
+== steps 5
+title: Method: tangent to $f(x) = x^2$ at $a = 3$
+- The starting height: $f(3) = 9$.
+- The slope: $f'(3) = 6$, found above.
+- We replace: $y = 6(x - 3) + 9$.
+- We expand: $y = 6x - 18 + 9 = 6x - 9$.
+- We check at $x = 3$: $6 \times 3 - 9 = 9$. The line does go through the point.
+
+== lab shrink
+q: Your turn: a step of $1$, a step of $0.1$, then the number we get close to.
+lab: secant
+hint: Each time: how much we went up, divided by the step.
+why: The last number is not one more calculation: it is the one the others get close to.
+
+== read 7
+title: Going further
+Set 1 computes rates of change and reads slopes of tangents on graphs. Set 2 computes derivatives with the definition and writes tangents.
+
+On Yvan Monka's site, **maths-et-tiques.fr** (in French): *Cours par thème › Fonctions, suites › Dérivation*.

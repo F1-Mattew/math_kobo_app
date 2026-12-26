@@ -4,4 +4,3 @@
 # starts with "?". Sync is not in the list: it has its own place under it.
 Math Lab|∑|Ideas to play with, and full courses|/mnt/onboard/.adds/mathlab/mathlab.sh
 Chess|♚|Two players, or against a bot with six levels|chess/chess.sh
-?Math Workbook (archive)|∑|The old maths app, as it was|/mnt/onboard/.adds/mathbook/mathbook.sh

@@ -13,21 +13,28 @@ DIR="$(cd "$(dirname "$0")" && pwd)"
 ADDS="$(dirname "$DIR")" APP=mathlab
 [ -f "$ADDS/inkapp/sync/trial.sh" ] && . "$ADDS/inkapp/sync/trial.sh"
 mkdir -p "$DIR/data"
-# First start: take over the progress and settings of Math Workbook, the app
-# Math Lab replaces, if it is still in .adds/mathbook. It is only read: it
-# stays there, complete, as an archive.
-OLD="$DIR/../mathbook/data"
-if [ ! -e "$DIR/data/progress.txt" ] && [ -e "$OLD/progress.txt" ]; then
-	cp "$OLD/progress.txt" "$DIR/data/progress.txt"
+# Math Workbook, the app Math Lab replaces, may still be in .adds/mathbook, with
+# notes and progress. Take over what is new there, at the first start and each
+# time it has been used since. It is only read, and nothing here is overwritten:
+# a card written on in both apps keeps the page of Math Lab. Its progress goes
+# to import.txt, which the app merges with its own.
+OLD="$DIR/../mathbook/data" MARK="$DIR/data/imported"
+if [ -e "$OLD/progress.txt" ] && { [ ! -e "$MARK" ] || [ "$OLD/progress.txt" -nt "$MARK" ]; }; then
+	OK=1
 	for F in settings.txt notebook.txt; do
-		[ -e "$OLD/$F" ] && cp "$OLD/$F" "$DIR/data/"
+		[ -e "$OLD/$F" ] && [ ! -e "$DIR/data/$F" ] && cp "$OLD/$F" "$DIR/data/$F"
 	done
 	for D in ink runs; do
-		for C in road-to-regression school-courses; do
-			[ -d "$OLD/$D/$C" ] && mkdir -p "$DIR/data/$D" && cp -R "$OLD/$D/$C" "$DIR/data/$D/"
-		done
+		[ -d "$OLD/$D" ] || continue
+		(cd "$OLD/$D" && find . -type f) | while IFS= read -r F; do
+			TO="$DIR/data/$D/${F#./}"
+			[ -e "$TO" ] && continue
+			mkdir -p "${TO%/*}" && cp "$OLD/$D/${F#./}" "$TO.tmp" && mv "$TO.tmp" "$TO" || exit 1
+		done || OK=0
 	done
-	echo "$(date '+%Y-%m-%d %H:%M:%S') progress imported from Math Workbook" >> "$DIR/data/launch.log"
+	cp "$OLD/progress.txt" "$DIR/data/import.tmp" && mv "$DIR/data/import.tmp" "$DIR/data/import.txt" || OK=0
+	[ "$OK" = 1 ] && : > "$MARK" # not whole: again at the next start
+	echo "$(date '+%Y-%m-%d %H:%M:%S') Math Workbook taken over (complete: $OK)" >> "$DIR/data/launch.log"
 fi
 [ -f "$ADDS/inkapp/debug.sh" ] && . "$ADDS/inkapp/debug.sh"
 if [ "$1" = "--record" ]; then

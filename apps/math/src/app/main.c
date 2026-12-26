@@ -52,6 +52,19 @@ static int check_content(const char *dir)
 	return rc;
 }
 
+/* mathlab.sh leaves the progress of Math Workbook here when that app has been
+ * used since the last start. The copy goes once it is saved with ours. */
+static void import_workbook(App *a)
+{
+	char *path = path_join(a->data_dir, "import.txt");
+	if (file_exists(path)) {
+		bool ok = progress_merge(a->prog, path);
+		LOG_INFO("progress of Math Workbook %s", ok ? "merged" : "not readable");
+		if (!ok || progress_save(a->prog)) unlink(path);
+	}
+	free(path);
+}
+
 int main(int argc, char **argv)
 {
 	const char *root = NULL, *data = NULL, *record = NULL;
@@ -95,6 +108,7 @@ int main(int argc, char **argv)
 
 	char *prog = path_join(app.data_dir, "progress.txt");
 	app.prog   = progress_load(prog);
+	import_workbook(&app);
 	nb_settings_load(&app);
 	app_settings_load(&app);
 	recog_set_language(LANG_CODES[app.lang]);

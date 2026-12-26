@@ -126,6 +126,52 @@ void progress_free(Progress *p)
 	free(p);
 }
 
+bool progress_merge(Progress *p, const char *path)
+{
+	Progress o  = { 0 };
+	bool     ok = read_from(&o, path);
+	for (int i = 0; i < o.nlessons; i++) {
+		const LessonProgress *from = &o.lessons[i];
+		LessonProgress       *l    = progress_lesson(p, from->key, true);
+		if (from->stars > l->stars || (from->stars == l->stars && from->best_correct > l->best_correct)) {
+			l->stars        = from->stars;
+			l->best_correct = from->best_correct;
+			l->best_total   = from->best_total;
+		}
+	}
+	for (int i = 0; i < o.nitems; i++) {
+		const ItemProgress *from = &o.items[i];
+		ItemProgress       *it   = progress_item(p, from->key, true);
+		/* due minus the interval of the box: the day of the last answer */
+		int here = it->due - INTERVALS[it->box], there = from->due - INTERVALS[from->box];
+		if (it->seen && (here > there || (here == there && it->seen >= from->seen))) continue;
+		it->box   = from->box;
+		it->due   = from->due;
+		it->seen  = from->seen;
+		it->wrong = from->wrong;
+	}
+	if (o.last_day > p->last_day) { /* used last: it says where to continue */
+		if (o.last_day == p->last_day + 1) o.streak = MB_MAX(o.streak, p->streak + 1);
+		p->streak   = o.streak;
+		p->last_day = o.last_day;
+		if (o.resume) {
+			free(p->resume);
+			p->resume = xstrdup(o.resume);
+		}
+	} else if (o.last_day == p->last_day) {
+		p->streak = MB_MAX(p->streak, o.streak);
+	} else if (o.last_day == p->last_day - 1) {
+		p->streak = MB_MAX(p->streak, o.streak + 1);
+	}
+	if (!p->resume && o.resume) p->resume = xstrdup(o.resume);
+	for (int i = 0; i < o.nlessons; i++) free(o.lessons[i].key);
+	for (int i = 0; i < o.nitems; i++) free(o.items[i].key);
+	free(o.lessons);
+	free(o.items);
+	free(o.resume);
+	return ok;
+}
+
 /* Keys must not contain spaces (the file is space-separated). */
 static void sanitize(char *s)
 {

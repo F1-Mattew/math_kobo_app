@@ -277,6 +277,20 @@ static void test_progress(void)
 	p = progress_load(path);
 	CHECK(p->nitems == 2 && p->nlessons == 1 && p->streak == 3);
 	CHECK(progress_item(p, "c/l/2", false)->due == 104);
+	/* another file: item 1 answered later there, item 2 earlier, item 3 only there */
+	const char *other = "mathbook-progress 1\nstreak 1 103\nresume c/old\nlesson c/l 2 5 8\nlesson c/old 2 5 8\n"
+	                    "item c/l/1 1 104 2 1\nitem c/l/2 1 101 1 1\nitem c/old/3 3 110 2 0\n";
+	char *more = xasprintf("%s.other", path);
+	CHECK(file_write_atomic(more, other, strlen(other)));
+	CHECK(progress_merge(p, more));
+	a = progress_item(p, "c/l/1", false), b = progress_item(p, "c/l/2", false);
+	CHECK(p->nitems == 3 && a->box == 1 && a->due == 104 && b->box == 2 && b->due == 104);
+	CHECK(progress_lesson(p, "c/l", false)->stars == 3 && progress_lesson(p, "c/old", false)->stars == 2);
+	CHECK(p->streak == 4 && p->last_day == 103 && !strcmp(p->resume, "c/old"));
+	CHECK(progress_merge(p, more) && p->nitems == 3 && a->seen == 2 && p->streak == 4); /* twice changes nothing */
+	unlink(more);
+	CHECK(!progress_merge(p, more) && p->nitems == 3);
+	free(more);
 	progress_free(p);
 	unlink(path);
 	CHECK(progress_stars_for(0, 0) == 3 && progress_stars_for(6, 10) == 2 && progress_stars_for(5, 10) == 1);

@@ -3,59 +3,139 @@
 id: variations
 title: Lesson: variations, minimum and maximum
 summary: The sign of f′ gives the variations; finding an optimum
-minutes: 14
+minutes: 20
 
-== read
-title: Sign of the derivative and variations
-**Theorem.** On an interval:
-- if $f'(x) > 0$, $f$ is increasing;
-- if $f'(x) < 0$, $f$ is decreasing;
-- if $f'(x) = 0$ everywhere, $f$ is constant.
+== read walk
+title: A walk along the curve
+You walk along the curve, from left to right. The slope under your feet is $f'(x)$.
+- The slope is positive: you go **up**.
+- The slope is negative: you go **down**.
+- The slope is zero: it is **flat**.
 
-So to study a function, we study the **sign** of its derivative.
+On the drawing, you go down until $x = 3$, it is flat, then you go up. The flat point is the lowest.
+figure:
+  axes 0 6 -5 6
+  xlabel x
+  curve x^2 - 6*x + 5
+  tangent x^2 - 6*x + 5 at 3
+  point 3 -4 flat
+  height 400
 
-== steps
+== play hollows
+title: Look for the lowest point
+q: Drag the point to the lowest place. How many flat places do you meet on the way?
+lab: minimum
+
+== read 1
+title: The sign of $f'$ is enough
+In the words of maths, on an interval:
+- if $f'(x) > 0$, $f$ is **increasing**: it goes up;
+- if $f'(x) < 0$, $f$ is **decreasing**: it goes down;
+- if $f'(x) = 0$ everywhere, $f$ is **constant**: it does not move.
+
+To know where a function goes up or down, you need not draw it. You only look for where $f'$ is positive or negative.
+
+== steps 2
 title: Method: $f(x) = x^2 - 6x + 5$
-- $f'(x) = 2x - 6$, which is zero for $x = 3$.
-- For $x < 3$, $f'(x) < 0$: $f$ decreases. For $x > 3$, $f'(x) > 0$: $f$ increases.
-- So $f$ has a minimum at $x = 3$: $f(3) = 9 - 18 + 5 = -4$.
-- Variation table: decreasing, then $-4$ at $x = 3$, then increasing.
+- We differentiate: $f'(x) = 2x - 6$.
+- Where is it flat? $2x - 6 = 0$ gives $2x = 6$, so $x = 3$.
+- Before $3$: we try a number, $x = 0$. $f'(0) = -6$, negative: it goes down.
+- After $3$: we try $x = 4$. $f'(4) = 8 - 6 = 2$, positive: it goes up.
+- We go down, then up: at $x = 3$, there is a hollow.
+- Its height: $f(3) = 9 - 18 + 5 = -4$. The minimum is $-4$, reached at $x = 3$.
 
-== choice
+== read why-one-try
+title: Why one try is enough
+To go from a way down to a way up, a smooth curve must pass through a flat place.
+
+If $3$ is the **only** flat place, nothing can change before it, and nothing can change after it. So one number tried on each side tells everything.
+
+We sum it up in a table, as below. We read it from left to right, like the walk.
+figure:
+  boxes 2 1 2 | 1 1 1
+  left $x$ | $f'(x)$ | $f$
+  cells before 3 | 3 | after 3 | *$-$ | *$0$ | *$+$ | goes down | $-4$ | goes up
+  height 320
+
+== choice 3
 q: What is the minimum value of $f(x) = x^2 - 6x + 5$?
 - [ ] $3$
 - [x] $-4$
 - [ ] $5$
 - [ ] $0$
-why: The minimum is reached at $x = 3$, and its value is $f(3) = -4$.
+hint: $3$ is the place of the minimum. The question is its height.
+why: The minimum is reached **at** $x = 3$, and its **value** is $f(3) = -4$. The place and the height are two different numbers.
 
-== read
-title: Extremum
-If $f'$ is zero at $a$ **and changes sign** there, $f$ has an extremum at $a$: a minimum if $f'$ goes from $-$ to $+$, a maximum if it goes from $+$ to $-$.
+== read 4
+title: Hollow or top?
+A hollow is flat, but so is a top. What happens around tells them apart:
+- down, then up ($f'$ goes from $-$ to $+$): a hollow, a **minimum**;
+- up, then down ($f'$ goes from $+$ to $-$): a top, a **maximum**.
 
-== choice
-q: $f(x) = x^3$ has $f'(0) = 0$. Does it have an extremum at $0$?
+One word for both: an **extremum**. On the drawing, there is a top at $-1$ and a hollow at $1$.
+figure:
+  axes -2.2 2.2 -3 3
+  curve x^3 - 3*x
+  point -1 2 top
+  point 1 -2 hollow
+  height 380
+
+== read flat-step
+title: Flat does not always mean extremum
+The curve of $x^3$ goes up, pauses at $0$, then goes up again. It is a landing, as on a staircase.
+
+The slope is $3x^2$. At $0$ it is zero, but it is positive before **and** after: the sign has not changed. There is neither a hollow nor a top.
+figure:
+  axes -2 2 -4 4
+  curve x^3
+  point 0 0 pause
+  height 380
+
+== choice 5
+q: $f(x) = x^3$ satisfies $f'(0) = 0$. Does it have an extremum at $0$?
 - [ ] Yes, a minimum
 - [ ] Yes, a maximum
 - [x] No: $f'(x) = 3x^2$ does not change sign
 - [ ] We cannot know
-why: $3x^2 \ge 0$ on both sides of $0$: $x^3$ keeps increasing. $f'(a) = 0$ alone is not enough.
+hint: Try a number before $0$ and a number after it, in $3x^2$.
+why: $3 \times (-1)^2 = 3$ and $3 \times 1^2 = 3$: it goes up on both sides. $f'(a) = 0$ alone is not enough.
 
-== read
-title: Optimisation
-To find the best value of a quantity:
-- write it as a function of one variable;
-- differentiate, and study the sign of the derivative;
-- conclude with the variation table.
+== read 6
+title: What it is for: finding the best
+The largest pen, the most profitable price, the smallest error: each time, we look for a top or a hollow.
+- We write what we want to improve with a single letter, the one we can choose.
+- We differentiate, and look for where the slope is zero.
+- We look at the sign before and after: hollow or top?
 
-== steps
+== steps fence
+title: Example: the largest pen
+- We have $20$ m of fence to make a rectangle. One side measures $x$.
+- Two sides next to each other make half the way round, $10$ m. So the other side measures $10 - x$.
+- The area is $A(x) = x(10 - x) = 10x - x^2$.
+- The slope: $A'(x) = 10 - 2x$. It is zero for $x = 5$.
+- $A'(4) = 2$: it goes up. $A'(6) = -2$: it goes down. It is a top.
+- The best pen is a square of $5$ m, with an area of $25$ m². Compare: $4 \times 6 = 24$.
+
+== steps 7
 title: Method: which $a$ minimises $S(a) = (2 - a)^2 + (6 - a)^2 + (7 - a)^2$?
-- $S'(a) = -2(2 - a) - 2(6 - a) - 2(7 - a) = 6a - 30$.
-- $S'(a) < 0$ for $a < 5$ and $S'(a) > 0$ for $a > 5$.
-- The minimum is at $a = 5$, the mean of $2, 6, 7$.
+- It is $a$ that moves. $2$, $6$ and $7$ are fixed.
+- A single square: the block $2 - a$ has a slope of $-1$, so $(2 - a)^2$ gives $-2(2 - a)$.
+- The slopes add up: $S'(a) = -2(2 - a) - 2(6 - a) - 2(7 - a)$.
+- We expand each piece: $-4 + 2a - 12 + 2a - 14 + 2a = 6a - 30$.
+- It is flat when $6a = 30$, so $a = 5$.
+- $S'(4) = -6$: it goes down. $S'(6) = 6$: it goes up. It is indeed a hollow.
+- $5$ is the mean of $2, 6, 7$. This is no accident: for a sum of squared gaps, the mean always wins.
 
-== read
-title: Go further
+== lab parabola
+q: Your turn: the derivative, the flat place, then the height.
+lab: minimum
+level: 2
+hint: Differentiate, then look for where it is zero.
+hint: The height: replace $x$ in $f$, not in $f'$.
+why: Zero slope to find the place, $f$ to find the height.
+
+== read 8
+title: Going further
 Set 1 reads variations from the derivative. Set 2 solves optimisation problems, including the least-squares problems of the regression course.
 
-In French, on Yvan Monka's site **maths-et-tiques.fr**: *Cours par thème › Fonctions, suites › Dérivation* (applications of the derivative).
+On Yvan Monka's site, **maths-et-tiques.fr** (in French): *Cours par thème › Fonctions, suites › Dérivation* (applications of the derivative).

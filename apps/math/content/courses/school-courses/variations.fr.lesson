@@ -3,58 +3,138 @@
 id: variations
 title: Cours : variations, minimum et maximum
 summary: Le signe de f′ donne les variations ; trouver un optimum
-minutes: 14
+minutes: 20
 
-== read
-title: Signe de la dérivée et variations
-**Théorème.** Sur un intervalle :
-- si $f'(x) > 0$, $f$ est croissante ;
-- si $f'(x) < 0$, $f$ est décroissante ;
-- si $f'(x) = 0$ partout, $f$ est constante.
+== read walk
+title: Une promenade sur la courbe
+Tu marches sur la courbe, de gauche à droite. La pente sous tes pieds est $f'(x)$.
+- La pente est positive : tu **montes**.
+- La pente est négative : tu **descends**.
+- La pente est nulle : c'est **plat**.
 
-Pour étudier une fonction, on étudie donc le **signe** de sa dérivée.
+Sur le dessin, tu descends jusqu'à $x = 3$, c'est plat, puis tu montes. Le point plat est le plus bas.
+figure:
+  axes 0 6 -5 6
+  xlabel x
+  curve x^2 - 6*x + 5
+  tangent x^2 - 6*x + 5 at 3
+  point 3 -4 plat
+  height 400
 
-== steps
+== play hollows
+title: Cherche le plus bas
+q: Fais glisser le point jusqu'à l'endroit le plus bas. Combien d'endroits plats croises-tu en chemin ?
+lab: minimum
+
+== read 1
+title: Le signe de $f'$ suffit
+Dit avec les mots des maths, sur un intervalle :
+- si $f'(x) > 0$, $f$ est **croissante** : elle monte ;
+- si $f'(x) < 0$, $f$ est **décroissante** : elle descend ;
+- si $f'(x) = 0$ partout, $f$ est **constante** : elle ne bouge pas.
+
+Pour savoir où une fonction monte ou descend, pas besoin de la dessiner. On cherche seulement si $f'$ est positive ou négative.
+
+== steps 2
 title: Méthode : $f(x) = x^2 - 6x + 5$
-- $f'(x) = 2x - 6$, qui s'annule pour $x = 3$.
-- Pour $x < 3$, $f'(x) < 0$ : $f$ décroît. Pour $x > 3$, $f'(x) > 0$ : $f$ croît.
-- Donc $f$ a un minimum en $x = 3$ : $f(3) = 9 - 18 + 5 = -4$.
-- Tableau de variations : décroissante, puis $-4$ en $x = 3$, puis croissante.
+- On dérive : $f'(x) = 2x - 6$.
+- Où est-ce plat ? $2x - 6 = 0$ donne $2x = 6$, donc $x = 3$.
+- Avant $3$ : on essaie un nombre, $x = 0$. $f'(0) = -6$, négatif : ça descend.
+- Après $3$ : on essaie $x = 4$. $f'(4) = 8 - 6 = 2$, positif : ça monte.
+- On descend puis on monte : en $x = 3$, c'est un creux.
+- Sa hauteur : $f(3) = 9 - 18 + 5 = -4$. Le minimum est $-4$, atteint en $x = 3$.
 
-== choice
+== read why-one-try
+title: Pourquoi un seul essai suffit
+Pour passer d'une descente à une montée, une courbe lisse doit passer par un endroit plat.
+
+Si $3$ est le **seul** endroit plat, rien ne peut changer avant, et rien ne peut changer après. Un seul nombre essayé de chaque côté dit donc tout.
+
+On résume dans un tableau, comme en dessous. On le lit de gauche à droite, comme la promenade.
+figure:
+  boxes 2 1 2 | 1 1 1
+  left $x$ | $f'(x)$ | $f$
+  cells avant 3 | 3 | après 3 | *$-$ | *$0$ | *$+$ | descend | $-4$ | monte
+  height 320
+
+== choice 3
 q: Quelle est la valeur minimale de $f(x) = x^2 - 6x + 5$ ?
 - [ ] $3$
 - [x] $-4$
 - [ ] $5$
 - [ ] $0$
-why: Le minimum est atteint en $x = 3$, et il vaut $f(3) = -4$.
+hint: $3$ est l'endroit du minimum. On demande sa hauteur.
+why: Le minimum est atteint **en** $x = 3$, et il **vaut** $f(3) = -4$. L'endroit et la hauteur sont deux nombres différents.
 
-== read
-title: Extremum
-Si $f'$ s'annule en $a$ **en changeant de signe**, $f$ a un extremum en $a$ : un minimum si $f'$ passe de $-$ à $+$, un maximum si elle passe de $+$ à $-$.
+== read 4
+title: Creux ou sommet ?
+Un creux est plat, mais un sommet aussi. C'est ce qui se passe autour qui les distingue :
+- descendre, puis monter ($f'$ passe de $-$ à $+$) : un creux, un **minimum** ;
+- monter, puis descendre ($f'$ passe de $+$ à $-$) : un sommet, un **maximum**.
 
-== choice
+Un mot pour les deux : un **extremum**. Sur le dessin, il y a un sommet en $-1$ et un creux en $1$.
+figure:
+  axes -2.2 2.2 -3 3
+  curve x^3 - 3*x
+  point -1 2 sommet
+  point 1 -2 creux
+  height 380
+
+== read flat-step
+title: Plat ne veut pas toujours dire extremum
+La courbe de $x^3$ monte, fait une pause en $0$, puis remonte. C'est un palier, comme dans un escalier.
+
+La pente est $3x^2$. En $0$ elle est nulle, mais elle est positive avant **et** après : le signe n'a pas changé. Il n'y a ni creux ni sommet.
+figure:
+  axes -2 2 -4 4
+  curve x^3
+  point 0 0 pause
+  height 380
+
+== choice 5
 q: $f(x) = x^3$ vérifie $f'(0) = 0$. A-t-elle un extremum en $0$ ?
 - [ ] Oui, un minimum
 - [ ] Oui, un maximum
 - [x] Non : $f'(x) = 3x^2$ ne change pas de signe
 - [ ] On ne peut pas savoir
-why: $3x^2 \ge 0$ des deux côtés de $0$ : $x^3$ ne cesse de croître. $f'(a) = 0$ seul ne suffit pas.
+hint: Essaie un nombre avant $0$ et un nombre après, dans $3x^2$.
+why: $3 \times (-1)^2 = 3$ et $3 \times 1^2 = 3$ : ça monte des deux côtés. $f'(a) = 0$ seul ne suffit pas.
 
-== read
-title: Optimisation
-Pour trouver la meilleure valeur d'une grandeur :
-- on l'écrit comme fonction d'une seule variable ;
-- on dérive, et on étudie le signe de la dérivée ;
-- on conclut avec le tableau de variations.
+== read 6
+title: À quoi ça sert : trouver le meilleur
+Le plus grand enclos, le prix le plus rentable, la plus petite erreur : à chaque fois, on cherche un sommet ou un creux.
+- On écrit ce qu'on veut améliorer avec une seule lettre, celle qu'on peut choisir.
+- On dérive, et on cherche où la pente est nulle.
+- On regarde le signe avant et après : creux ou sommet ?
 
-== steps
+== steps fence
+title: Exemple : le plus grand enclos
+- On a $20$ m de grillage pour faire un rectangle. Un côté mesure $x$.
+- Deux côtés qui se suivent font la moitié du tour, $10$ m. L'autre côté mesure donc $10 - x$.
+- L'aire est $A(x) = x(10 - x) = 10x - x^2$.
+- La pente : $A'(x) = 10 - 2x$. Elle est nulle pour $x = 5$.
+- $A'(4) = 2$ : ça monte. $A'(6) = -2$ : ça descend. C'est un sommet.
+- Le meilleur enclos est un carré de $5$ m, d'aire $25$ m². Compare : $4 \times 6 = 24$.
+
+== steps 7
 title: Méthode : quel $a$ minimise $S(a) = (2 - a)^2 + (6 - a)^2 + (7 - a)^2$ ?
-- $S'(a) = -2(2 - a) - 2(6 - a) - 2(7 - a) = 6a - 30$.
-- $S'(a) < 0$ pour $a < 5$ et $S'(a) > 0$ pour $a > 5$.
-- Le minimum est en $a = 5$, la moyenne de $2, 6, 7$.
+- C'est $a$ qui bouge. $2$, $6$ et $7$ sont fixes.
+- Un seul carré : le bloc $2 - a$ a pour pente $-1$, donc $(2 - a)^2$ donne $-2(2 - a)$.
+- Les pentes s'ajoutent : $S'(a) = -2(2 - a) - 2(6 - a) - 2(7 - a)$.
+- On développe chaque morceau : $-4 + 2a - 12 + 2a - 14 + 2a = 6a - 30$.
+- C'est plat quand $6a = 30$, donc $a = 5$.
+- $S'(4) = -6$ : ça descend. $S'(6) = 6$ : ça monte. C'est bien un creux.
+- $5$ est la moyenne de $2, 6, 7$. Ce n'est pas un hasard : pour une somme d'écarts au carré, la moyenne gagne toujours.
 
-== read
+== lab parabola
+q: À toi : la dérivée, l'endroit plat, puis la hauteur.
+lab: minimum
+level: 2
+hint: Dérive, puis cherche où c'est nul.
+hint: La hauteur : remplace $x$ dans $f$, pas dans $f'$.
+why: Pente nulle pour trouver l'endroit, $f$ pour trouver la hauteur.
+
+== read 8
 title: Pour aller plus loin
 La série 1 lit les variations à partir de la dérivée. La série 2 résout des problèmes d'optimisation, dont les problèmes de moindres carrés du cours de régression.
 
