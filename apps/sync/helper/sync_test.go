@@ -158,15 +158,19 @@ func TestUpload(t *testing.T) {
 	put(t, adds, "mathlab/data/mathlab.log", "first\n"+strings.Repeat("x", maxLog)+"\nlast\n")
 	put(t, adds, "mathlab/data/progress.txt.bak", "no")
 	put(t, adds, "mathlab/data/sessions/1/session.rec", "no")
+	put(t, adds, "mathbook/data/ink/school-courses/mean/2.ink", "old app")
 	put(t, adds, "inkapp/sync/data/config.txt", "token=secret")
 	put(t, adds, "inkapp-trace/trace.log", "book titles")
 	none := func(int, int) {}
 	n, err := upload(g, "me/data", adds, none)
-	if err != nil || n != 3 {
+	if err != nil || n != 4 {
 		t.Fatalf("first upload: %d, %v", n, err)
 	}
 	if got := f.blobs[f.files["mathlab/ink/ideas/slope/2.ink"]]; got != "MBINK4\n\x00\xff" {
 		t.Fatalf("ink sent as %q", got)
+	}
+	if got := f.blobs[f.files["mathbook/ink/school-courses/mean/2.ink"]]; got != "old app" {
+		t.Fatalf("ink of the old app sent as %q", got)
 	}
 	if got := f.blobs[f.files["mathlab/mathlab.log"]]; got != "last\n" {
 		t.Fatalf("long log: %d bytes sent", len(got))
