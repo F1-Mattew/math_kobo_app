@@ -22,7 +22,7 @@ Math Lab replaces Math Workbook but installs beside it. Leave `.adds/mathbook/` 
 
 - Math Lab takes over your progress, settings and scratch work at its first start, and again whenever the old app has been used since (`mathlab.sh`). The old folder is only read, and nothing in Math Lab is overwritten: a card written on in both keeps the page of Math Lab;
 - for each exercise the latest answer counts, for each lesson the best result;
-- the inkapp list no longer shows it, as Math Lab has all its courses. Sync still sends its notes ([sync.md](sync.md)).
+- the inkapp list no longer shows it, even if its line is still in your `apps.txt`, as Math Lab has all its courses. Sync still sends its notes ([sync.md](sync.md)).
 
 If the folder is ever lost, `git checkout 1a75734 && make package` rebuilds that last version.
 
