@@ -26,8 +26,29 @@ static int lessons_with_stars(App *a, Course *c, int *stars_total)
 
 /* ---- home -------------------------------------------------------------------------- */
 
+/* Between two courses, and after the last one of a side. */
+#define HOME_GAP      24
+#define HOME_SIDE_GAP 50
+#define HOME_HEADING  30
+
+/* The height of a course on the home screen: smaller when there are many, so
+ * that the two sides fit under y without scrolling. */
+static int home_course_height(App *a, int y)
+{
+	UI *ui = &a->ui;
+	int n = 0, sides = 0;
+	for (int k = COURSE_FULL; k <= COURSE_SHORT; k++) {
+		int of_kind = 0;
+		for (int i = 0; i < a->lib.ncourses; i++) of_kind += a->lib.courses[i].kind == (CourseKind) k;
+		n += of_kind;
+		sides += of_kind > 0;
+	}
+	int room = a->canvas->h - dp(ui, 30) - y - sides * dp(ui, HOME_HEADING) - (sides - 1) * dp(ui, HOME_SIDE_GAP);
+	return n ? MB_CLAMP(room / n - dp(ui, HOME_GAP), dp(ui, 120), dp(ui, 190)) : 0;
+}
+
 /* The courses of one kind under a heading; returns the next y. */
-static int home_courses(App *a, CourseKind kind, const char *heading, int y)
+static int home_courses(App *a, CourseKind kind, const char *heading, int y, int height)
 {
 	UI     *ui = &a->ui;
 	Canvas *c  = a->canvas;
@@ -38,25 +59,25 @@ static int home_courses(App *a, CourseKind kind, const char *heading, int y)
 		if (co->kind != kind) continue;
 		if (!any) {
 			draw_text(c, FONT_SANS_BOLD, dp(ui, FS_SMALL), (float) m, y, heading, GRAY_DARK);
-			y += dp(ui, 30);
+			y += dp(ui, HOME_HEADING);
 			any = true;
 		}
-		Rect r       = rect_make(m, y, c->w - 2 * m, dp(ui, 190));
+		Rect r       = rect_make(m, y, c->w - 2 * m, height);
 		bool pressed = ui->pressed == ID_COURSE_BASE + i;
 		canvas_round_rect(c, r, dp(ui, 20), pressed ? GRAY_LIGHT : GRAY_WHITE, dp(ui, 2), GRAY_MID);
 		char *t = text_ellipsize(FONT_SERIF_BOLD, dp(ui, FS_BODY), course_title_in(co, a->lang), r.w - dp(ui, 80));
-		draw_text(c, FONT_SERIF_BOLD, dp(ui, FS_BODY), (float) (r.x + dp(ui, 40)), r.y + dp(ui, 70), t, GRAY_BLACK);
+		draw_text(c, FONT_SERIF_BOLD, dp(ui, FS_BODY), (float) (r.x + dp(ui, 40)), r.y + height * 7 / 19, t, GRAY_BLACK);
 		free(t);
 		int  stars;
 		int  done = lessons_with_stars(a, co, &stars);
 		char buf[96];
 		snprintf(buf, sizeof buf, S.lessons_done, done, co->nlessons);
-		draw_text(c, FONT_SANS, dp(ui, FS_SMALL), (float) (r.x + dp(ui, 40)), r.y + dp(ui, 140), buf, GRAY_DARK);
-		ui_progress(c, rect_make(r.x + r.w / 2, r.y + dp(ui, 122), r.w / 2 - dp(ui, 40), dp(ui, 10)), done, co->nlessons);
+		draw_text(c, FONT_SANS, dp(ui, FS_SMALL), (float) (r.x + dp(ui, 40)), r.y + height * 14 / 19, buf, GRAY_DARK);
+		ui_progress(c, rect_make(r.x + r.w / 2, r.y + height * 14 / 19 - dp(ui, 18), r.w / 2 - dp(ui, 40), dp(ui, 10)), done, co->nlessons);
 		ui_hit(ui, ID_COURSE_BASE + i, r);
-		y += r.h + dp(ui, 24);
+		y += r.h + dp(ui, HOME_GAP);
 	}
-	return any ? y + dp(ui, 50) : y;
+	return any ? y + dp(ui, HOME_SIDE_GAP) : y;
 }
 
 void home_render(App *a)
@@ -131,9 +152,10 @@ void home_render(App *a)
 		y += r.h + dp(ui, 70);
 	}
 
-	/* the two sides: one idea at a time, then the full courses they fall back on */
-	y = home_courses(a, COURSE_SHORT, S.short_courses, y);
-	home_courses(a, COURSE_FULL, S.full_courses, y);
+	/* the two sides: the fast courses, then the full ones they fall back on */
+	int height = home_course_height(a, y);
+	y          = home_courses(a, COURSE_SHORT, S.short_courses, y, height);
+	home_courses(a, COURSE_FULL, S.full_courses, y, height);
 }
 
 void home_tap(App *a, int id)

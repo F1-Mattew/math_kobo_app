@@ -47,6 +47,10 @@ typedef struct {
 Progress *progress_load(const char *path);
 bool      progress_save(Progress *p);
 void      progress_free(Progress *p);
+/* Add what another progress file says (Math Workbook, the app this one
+ * replaces). For each exercise the latest answer counts, for each lesson the
+ * best result. False if there is no such file, or a damaged one. */
+bool      progress_merge(Progress *p, const char *path);
 
 char           *progress_key(const char *course, const char *lesson, const char *item); /* item may be NULL */
 LessonProgress *progress_lesson(Progress *p, const char *key, bool create);

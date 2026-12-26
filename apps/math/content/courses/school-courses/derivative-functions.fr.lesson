@@ -3,59 +3,165 @@
 id: derivative-functions
 title: Cours : fonctions dérivées
 summary: Le tableau des dérivées et les règles de calcul
-minutes: 15
+minutes: 26
 
-== read
-title: Dérivées des fonctions usuelles
-La fonction $f'$, qui donne $f'(x)$ pour chaque $x$, est la **fonction dérivée** de $f$.
-- $(c)' = 0$ pour une constante $c$
-- $(x)' = 1$ et $(x^2)' = 2x$
-- $(x^n)' = nx^{n-1}$
-- $\left(\frac{1}{x}\right)' = -\frac{1}{x^2}$ et $(\sqrt{x})' = \frac{1}{2\sqrt{x}}$
+== read every
+title: Une pente pour chaque $x$
+Au chapitre précédent, la courbe de $x^2$ avait une pente de $6$ en $x = 3$. Ailleurs, elle a une autre pente. Le tableau en dessous en donne cinq.
 
-== number
+Tu vois le motif ? La pente est toujours **le double** de $x$.
+
+La fonction qui donne la pente pour chaque $x$ s'appelle la **fonction dérivée**, notée $f'$. Ici, $f'(x) = 2x$.
+figure:
+  boxes 1 1 1 1 1 | 1 1
+  left $x$ | pente
+  cells $-1$ | 0 | 1 | 2 | 3 | *$-2$ | *0 | *2 | *4 | *6
+  height 260
+
+== play slopes
+title: Deux courbes à la fois
+q: En haut, $f$. En bas, la hauteur du point est la pente de $f$ : c'est $f'$. Promène le point. Que fait $f'$ quand $f$ est plate ?
+lab: slope-curve
+
+== read square
+title: Pourquoi $2x$ ? Un carré qui grandit
+$x^2$ est l'aire d'un carré de côté $x$. On allonge le côté d'un tout petit $h$. L'aire gagne ce qui est en gris :
+- deux bandes, chacune d'aire $x \times h$ ;
+- un coin minuscule, $h \times h$.
+
+On a gagné $2xh + h^2$. On divise par le pas $h$ : $2x + h$. Quand $h$ tend vers $0$, il reste $2x$ : **les deux bandes**.
+figure:
+  boxes 4 0.8 | 4 0.8
+  top $x$ | $h$
+  left $x$ | $h$
+  cells $x^2$ | *$xh$ | *$xh$ | *
+  height 380
+
+== read lines
+title: Les cas les plus simples
+- $f(x) = 7$ : une droite plate. Rien ne change, la pente est $0$.
+- $f(x) = x$ : quand on avance de $1$, on monte de $1$. La pente est $1$.
+- $f(x) = 5x$ : quand on avance de $1$, on monte de $5$. La pente est $5$.
+
+Une droite a la même pente partout : sa dérivée est un simple nombre.
+
+== read cube
+title: Et $x^3$ ? Un cube qui grandit
+$x^3$ est le volume d'un cube de côté $x$. Quand le côté grandit d'un tout petit $h$, on ajoute une fine couche sur **trois faces**. Chaque face a une aire de $x^2$.
+
+Le volume gagne donc à peu près $3 \times x^2 \times h$. On divise par $h$ : $3x^2$.
+
+Le motif est le même à chaque fois :
+- $x^2$ donne $2x$ : deux bandes ;
+- $x^3$ donne $3x^2$ : trois faces ;
+- $x^n$ donne $nx^{n-1}$ : l'exposant passe devant, puis il baisse de $1$.
+
+== number 2
 q: $f(x) = x^3$. Calcule $f'(2)$.
 answer: 12
-why: $f'(x) = 3x^2$, donc $f'(2) = 12$.
+hint: D'abord la formule de la pente : l'exposant passe devant, puis baisse de $1$.
+hint: $f'(x) = 3x^2$. Remplace $x$ par $2$ : le carré d'abord, puis fois $3$.
+why: $f'(x) = 3x^2$, donc $f'(2) = 3 \times 4 = 12$.
 
-== read
-title: Sommes et facteurs constants
-$$(u + v)' = u' + v' \qquad (ku)' = ku'$$
-On dérive donc un polynôme terme à terme.
+== read inverse
+title: Et $\frac{1}{x}$ ? Une part de gâteau
+On partage un gâteau entre $x$ personnes. Plus il y a de monde, plus la part $\frac{1}{x}$ est petite : elle descend, donc sa pente est **négative**.
+$$\left(\frac{1}{x}\right)' = -\frac{1}{x^2}$$
+Vérifions en $x = 2$, avec un pas de $0.01$ :
+- $\frac{1}{2} = 0.5$ et $\frac{1}{2.01} \approx 0.4975$ : on a perdu $0.0025$ ;
+- divisé par $0.01$ : environ $-0.25$ ;
+- la formule donne $-\frac{1}{2^2} = -0.25$. C'est pareil.
 
-== steps
+== read 1
+title: Le tableau à garder sous la main
+- $(c)' = 0$ pour une constante $c$ : rien ne change
+- $(x)' = 1$ et $(x^2)' = 2x$
+- $(x^n)' = nx^{n-1}$ : l'exposant passe devant et baisse de $1$
+- $\left(\frac{1}{x}\right)' = -\frac{1}{x^2}$ : ça descend
+- $(\sqrt{x})' = \frac{1}{2\sqrt{x}}$ : ça monte, de moins en moins vite
+
+Personne ne refait ces calculs à chaque fois. On les comprend une fois, puis on se sert du tableau.
+
+== read 3
+title: Sommes et nombres devant
+Deux robinets remplissent une baignoire : l'un donne $3$ litres par minute, l'autre $2$. Ensemble, le niveau monte de $5$ litres par minute. **Les vitesses s'ajoutent :**
+$$(u + v)' = u' + v'$$
+Quatre robinets identiques remplissent quatre fois plus vite. **Le nombre devant reste devant :**
+$$(ku)' = ku'$$
+On peut donc dériver une longue expression morceau par morceau.
+
+== steps 4
 title: Méthode : $f(x) = 4x^3 - 5x^2 + 2x - 7$
-- $(4x^3)' = 4 \times 3x^2 = 12x^2$.
-- $(-5x^2)' = -10x$ et $(2x)' = 2$.
-- $(-7)' = 0$.
-- $f'(x) = 12x^2 - 10x + 2$.
+- On traite chaque terme séparément, avec son signe.
+- $4x^3$ : le $4$ reste devant, $x^3$ donne $3x^2$. On obtient $4 \times 3x^2 = 12x^2$.
+- $-5x^2$ : le $-5$ reste, $x^2$ donne $2x$. On obtient $-5 \times 2x = -10x$.
+- $2x$ : une droite de pente $2$. On obtient $2$.
+- $-7$ : une constante. On obtient $0$.
+- On rassemble : $f'(x) = 12x^2 - 10x + 2$.
 
-== read
-title: Produits et carré d'un bloc
-- Produit : $(uv)' = u'v + uv'$.
-- Carré d'un bloc : $(u^2)' = 2uu'$. N'oublie pas le facteur $u'$.
-- En particulier $\left((ax + b)^2\right)' = 2a(ax + b)$.
+== lab poly
+q: À toi, terme par terme.
+lab: rules
+hint: Le nombre devant reste. L'exposant passe devant et baisse de $1$.
+why: Chaque terme se dérive seul, puis on additionne.
 
-== steps
+== read product
+title: Un produit est un rectangle
+$u \times v$ est l'aire d'un rectangle. Les deux côtés grandissent un peu, et l'aire gagne deux bandes grises :
+- le côté $u$ s'allonge : une bande $u' \times v$ ;
+- le côté $v$ s'allonge : une bande $u \times v'$.
+$$(uv)' = u'v + uv'$$
+Le coin est si petit qu'il disparaît, comme pour le carré. Attention : ce n'est donc **pas** $u' \times v'$, qui serait le coin tout seul.
+figure:
+  boxes 4 0.8 | 3 0.7
+  top $u$ | $u'$
+  left $v$ | $v'$
+  cells $uv$ | *$u'v$ | *$uv'$ | *
+  height 360
+
+== read 5
+title: Le carré d'un bloc
+Un bloc $u$ au carré, c'est $u \times u$ : les deux bandes sont égales. Donc
+$$(u^2)' = 2uu'$$
+D'où vient $u'$ ? Le côté du carré n'est plus $x$, c'est le bloc. Quand $x$ avance de $1$, le bloc $3x + 1$ avance de $3$ : tout va **trois fois plus vite**. $u'$ est cette vitesse du bloc.
+
+En particulier $\left((ax + b)^2\right)' = 2a(ax + b)$.
+
+== steps test-block
+title: Et si on oublie $u'$ ? Le test
+- On prend $f(x) = (3 - 2x)^2$, en $x = 1$. Le bloc vaut $1$, et $f(1) = 1$.
+- On avance de $0.01$ : le bloc vaut $3 - 2.02 = 0.98$. Il a bougé de $-0.02$, deux fois plus que $x$, et vers le bas.
+- $0.98^2 = 0.9604$. On a changé de $-0.0396$. Divisé par $0.01$ : environ $-4$.
+- Avec la règle : $2 \times 1 \times (-2) = -4$. C'est bon.
+- Sans $u'$, on aurait trouvé $2$ : même le signe serait faux.
+
+== steps 6
 title: Méthode : $f(x) = (3 - 2x)^2$
-- $u = 3 - 2x$, donc $u' = -2$.
-- $f'(x) = 2(3 - 2x) \times (-2) = -4(3 - 2x)$.
-- $f'(x) = 8x - 12$.
-- Vérification en développant : $f(x) = 9 - 12x + 4x^2$, donc $f'(x) = -12 + 8x$.
+- Le bloc : $u = 3 - 2x$.
+- Sa pente : $u' = -2$. Le $3$ ne change pas, et $-2x$ a une pente de $-2$.
+- $2 \times$ bloc $\times$ pente du bloc : $f'(x) = 2(3 - 2x) \times (-2)$.
+- On regroupe les nombres, $2 \times (-2) = -4$ : $f'(x) = -4(3 - 2x)$.
+- On développe : $f'(x) = -12 + 8x$.
+- Vérification : $f(x) = 9 - 12x + 4x^2$, dérivée terme à terme, donne aussi $-12 + 8x$.
 
-== choice
+== choice 7
 q: Quelle est la dérivée de $(5x + 1)^2$ ?
 - [ ] $2(5x + 1)$
 - [x] $10(5x + 1)$
 - [ ] $25x$
 - [ ] $5(5x + 1)$
-why: $2uu'$ avec $u = 5x + 1$ et $u' = 5$ : $10(5x + 1)$.
+hint: Quel est le bloc ? De combien avance-t-il quand $x$ avance de $1$ ?
+why: $2uu'$ avec $u = 5x + 1$ et $u' = 5$ : $2 \times 5 \times (5x + 1) = 10(5x + 1)$.
 
-== read
+== read 8
 title: Une autre lettre
-La variable ne s'appelle pas toujours $x$. Dans $g(a) = (y_i - a)^2$, la variable est $a$ et $y_i$ est un nombre fixé : $g'(a) = 2(y_i - a) \times (-1) = -2(y_i - a)$.
+La lettre qui bouge ne s'appelle pas toujours $x$. Pose-toi une seule question : **qu'est-ce qui bouge ?** Tout le reste est un nombre fixe, comme $7$.
 
-== read
+Dans $g(a) = (y_i - a)^2$, c'est $a$ qui bouge. $y_i$ est une mesure déjà faite : elle ne change pas.
+- Le bloc est $y_i - a$. Quand $a$ avance de $1$, le bloc baisse de $1$ : $u' = -1$.
+- Donc $g'(a) = 2(y_i - a) \times (-1) = -2(y_i - a)$.
+
+== read 9
 title: Pour aller plus loin
 La série 1 entraîne le tableau et les règles. La série 2 propose des produits, des tangentes, et les sommes de carrés du cours de régression.
 

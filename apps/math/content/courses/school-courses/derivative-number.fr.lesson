@@ -3,53 +3,155 @@
 id: derivative-number
 title: Cours : nombre dérivé et tangente
 summary: Taux de variation, f′(a) comme limite, équation de la tangente
-minutes: 15
+minutes: 22
 
-== read
-title: Taux de variation
-Entre $a$ et $a + h$, le **taux de variation** de $f$ est
-$$\frac{f(a + h) - f(a)}{h}$$
-C'est la pente de la droite passant par les points de la courbe d'abscisses $a$ et $a + h$ (une *sécante*).
+== read speed
+title: Une question de vitesse
+Un cycliste démarre. Après $t$ secondes, il a parcouru $t^2$ mètres. Le tableau en dessous le montre : il va de plus en plus vite.
 
-== steps
-title: Méthode : $f(x) = x^2$ près de $a = 3$
-- $f(3 + h) = 9 + 6h + h^2$ et $f(3) = 9$.
-- Taux de variation : $\frac{6h + h^2}{h} = 6 + h$.
-- Quand $h$ se rapproche de $0$, $6 + h$ se rapproche de $6$.
-- Donc le nombre dérivé de $f$ en $3$ est $f'(3) = 6$.
+Que lit-on sur son compteur **à l'instant** $t = 3$ ?
 
-== read
-title: Définition
-Quand le taux de variation se rapproche d'un nombre $L$ lorsque $h$ tend vers $0$, $f$ est **dérivable** en $a$ et $f'(a) = L$ :
+Toute l'idée de dérivée est dans cette question. Aucune formule à connaître pour y répondre.
+figure:
+  boxes 1 1 1 1 1 | 1 1
+  left temps (s) | mètres
+  cells 0 | 1 | 2 | *3 | 4 | 0 | 1 | 4 | *9 | 16
+  height 260
+
+== number average
+q: Entre $t = 3$ et $t = 4$, il passe de $9$ m à $16$ m. Quelle est sa vitesse moyenne, en mètres par seconde ?
+answer: 7
+hint: Vitesse = distance parcourue divisée par la durée.
+hint: Il a parcouru $16 - 9$ mètres, en $1$ seconde.
+why: $\frac{16 - 9}{4 - 3} = 7$ m/s. Mais c'est une moyenne : il roulait un peu moins vite au début de cette seconde, un peu plus vite à la fin.
+
+== steps closer
+title: On raccourcit la durée
+- De $3$ à $4$ s : il parcourt $7$ m en $1$ s. Vitesse moyenne : $7$.
+- De $3$ à $3.1$ s : $3.1^2 = 9.61$. Il parcourt $0.61$ m en $0.1$ s. Vitesse moyenne : $\frac{0.61}{0.1} = 6.1$.
+- De $3$ à $3.01$ s : $3.01^2 = 9.0601$. Vitesse moyenne : $\frac{0.0601}{0.01} = 6.01$.
+- Les résultats sont $7$, puis $6.1$, puis $6.01$. Ils s'approchent de $6$.
+- À l'instant $3$, le compteur affiche $6$ m/s. Ce $6$ est le **nombre dérivé** en $3$. On écrit $f'(3) = 6$.
+
+== read not-zero
+title: Pourquoi pas une durée nulle ?
+En $0$ seconde, il parcourt $0$ mètre. On devrait calculer $\frac{0}{0}$, qui ne veut rien dire.
+
+Alors on ruse. On prend une durée **petite, mais jamais nulle**, et on regarde de quel nombre les résultats s'approchent.
+
+C'est exactement ce que veut dire « $h$ tend vers $0$ » : $h$ est la durée, et on la rend aussi petite qu'on veut.
+
+== play zoom
+title: La même chose sur un dessin
+q: Quand on monte de $A$ à $B$, la pente de la droite est la vitesse moyenne. Fais glisser $B$ vers $A$. La pente s'approche-t-elle d'un nombre ?
+lab: secant
+
+== read 1
+title: Avec des lettres : le taux de variation
+On part de $a$, on avance d'un petit pas $h$.
+- $f(a)$ est la hauteur au départ, $f(a + h)$ la hauteur à l'arrivée.
+- $f(a + h) - f(a)$ : de combien on a **monté**.
+- $h$ : de combien on a **avancé**.
+$$\frac{f(a + h) - f(a)}{h} = \frac{\text{monté}}{\text{avancé}}$$
+C'est une pente, tout simplement : celle de la droite qui passe par les deux points. On l'appelle le **taux de variation**.
+figure:
+  axes 0 2.6 0 5
+  curve x^2
+  line -2 3
+  point 1 1 départ
+  point 2 4 arrivée
+  height 380
+
+== steps 2
+title: Méthode : $f(x) = x^2$ en $a = 3$, avec $h$
+- Départ : $f(3) = 9$.
+- Arrivée : $f(3 + h) = (3 + h)^2 = 9 + 6h + h^2$. C'est le carré d'une somme : le $6h$ vient de $2 \times 3 \times h$.
+- On a monté de $9 + 6h + h^2 - 9 = 6h + h^2$.
+- On divise chaque morceau par $h$ : $\frac{6h}{h} + \frac{h^2}{h} = 6 + h$.
+- On vérifie : $h = 1$ donne $7$, $h = 0.1$ donne $6.1$. Ce sont les vitesses du cycliste.
+- Quand $h$ tend vers $0$, il reste $6$. Donc $f'(3) = 6$.
+
+== read 3
+title: Lire la définition
 $$f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}$$
-$f'(a)$ est la pente de la **tangente** à la courbe au point d'abscisse $a$.
+Elle fait peur, mais elle raconte ce que tu viens de faire :
+- la fraction : combien on a monté, divisé par combien on a avancé ;
+- $\lim_{h \to 0}$ : le nombre dont on s'approche quand le pas $h$ rétrécit ;
+- $f'(a)$, qui se lit « $f$ prime de $a$ » : le nom de ce nombre.
 
-== read
+Quand ce nombre existe, on dit que $f$ est **dérivable** en $a$.
+
+== choice meaning
+q: Pour $f(x) = x^2$, on a trouvé $f'(3) = 6$. Que veut dire ce $6$ ?
+- [ ] En $x = 3$, la courbe est à la hauteur $6$
+- [x] En $x = 3$, la courbe monte au rythme de $6$ pour $1$
+- [ ] La courbe monte de $6$ entre $0$ et $3$
+hint: Pense au compteur : il donne une vitesse, pas une distance.
+why: La hauteur, c'est $f(3) = 9$. La dérivée est un **rythme** : si on continuait tout droit, on monterait de $6$ en avançant de $1$.
+
+== read 4
 title: La tangente
+Regarde une courbe lisse de tout près : elle ressemble à une droite. Cette droite est la **tangente**.
+- Elle passe par le point $A$ de la courbe, à la hauteur $f(a)$.
+- Sa pente est $f'(a)$.
+
+Sur le dessin, $a = 3$ et la tangente monte de $2$ quand on avance de $1$ : $f'(3) = 2$.
 figure:
   axes 0 5 0 6
   xlabel x
   ylabel y
   curve (x-2)^2 + 1
   tangent (x-2)^2 + 1 at 3
-La tangente en $A(a, f(a))$ est la droite passant par $A$ de pente $f'(a)$. Son équation est
-$$y = f'(a)(x - a) + f(a)$$
+  point 3 2 A
+  height 400
 
-== steps
-title: Méthode : tangente à $f(x) = x^2$ en $a = 3$
-- $f(3) = 9$ et $f'(3) = 6$ (calculé plus haut).
-- $y = 6(x - 3) + 9$.
-- $y = 6x - 9$.
+== lab touch
+q: Tourne la droite jusqu'à ce qu'elle touche la courbe en $A$ sans la traverser à cet endroit.
+lab: tangent
+hint: Regarde les deux côtés de $A$ : la droite doit suivre la courbe des deux côtés.
+why: Quand la droite et la courbe vont dans la même direction en $A$, la pente de la droite est $f'(a)$.
 
-== choice
+== read signs
+title: Le signe raconte le mouvement
+- $f'(a) > 0$ : en ce point, la courbe **monte**.
+- $f'(a) < 0$ : elle **descend**.
+- $f'(a) = 0$ : elle est **plate**. La tangente est horizontale.
+
+Et plus $f'(a)$ est loin de $0$, plus c'est raide. Une pente de $-5$ est une descente bien plus raide qu'une pente de $-1$.
+
+== choice 6
 q: Au point le plus bas d'une courbe lisse en forme de bol, la tangente est...
 - [ ] montante, donc $f'(a) > 0$
 - [ ] descendante, donc $f'(a) < 0$
 - [x] horizontale, donc $f'(a) = 0$
 - [ ] verticale
+hint: Pose une bille au fond d'un bol. Pourquoi ne roule-t-elle plus ?
 why: En bas, la courbe arrête de descendre et commence à monter : la tangente est plate.
 
-== read
+== read equation
+title: D'où vient l'équation de la tangente
+On veut la hauteur $y$ de la tangente au-dessus d'un $x$ quelconque.
+- On part du point $A$, à la hauteur $f(a)$.
+- On avance de $x - a$.
+- À chaque pas de $1$, on monte de $f'(a)$. On monte donc de $f'(a) \times (x - a)$.
+$$y = f'(a)(x - a) + f(a)$$
+Pente fois avancée, plus hauteur de départ. Rien à apprendre par cœur : c'est une droite.
+
+== steps 5
+title: Méthode : tangente à $f(x) = x^2$ en $a = 3$
+- La hauteur de départ : $f(3) = 9$.
+- La pente : $f'(3) = 6$, trouvée plus haut.
+- On remplace : $y = 6(x - 3) + 9$.
+- On développe : $y = 6x - 18 + 9 = 6x - 9$.
+- On vérifie en $x = 3$ : $6 \times 3 - 9 = 9$. La droite passe bien par le point.
+
+== lab shrink
+q: À toi : un pas de $1$, un pas de $0.1$, puis le nombre dont on s'approche.
+lab: secant
+hint: À chaque fois : de combien on a monté, divisé par le pas.
+why: Le dernier nombre n'est pas un calcul de plus : c'est celui dont les autres s'approchent.
+
+== read 7
 title: Pour aller plus loin
 La série 1 calcule des taux de variation et lit des pentes de tangentes sur des graphiques. La série 2 calcule des nombres dérivés avec la définition et écrit des tangentes.
 

@@ -50,6 +50,7 @@ typedef struct {
 } AppEntry;
 
 #define SYNC_CMD "sync/sync.sh"
+#define WORKBOOK "/mathbook/mathbook.sh" /* Math Workbook, before Math Lab */
 #define RESTART_CMD "restart" /* for inkapp.sh */
 
 enum { ID_CLOSE = 1, ID_LANG, ID_SYNC, ID_DEBUG, ID_APP = 100 };
@@ -143,7 +144,8 @@ static void load_apps(const char *path, const char *root)
 		LOG_ERR("cannot read %s", path);
 		return;
 	}
-	char *save = NULL;
+	bool  mathlab = command_present(root, "../mathlab/mathlab.sh");
+	char *save    = NULL;
 	for (char *line = strtok_r(txt, "\n", &save); line && g_napps < MAX_APPS; line = strtok_r(NULL, "\n", &save)) {
 		line = str_trim(line);
 		if (!*line || *line == '#') continue;
@@ -161,6 +163,8 @@ static void load_apps(const char *path, const char *root)
 			continue;
 		}
 		if (g_sync && str_starts_with(str_trim(f[3]), SYNC_CMD)) continue; /* it has its own place */
+		/* Math Lab has taken it over. Said here because an update leaves apps.txt as it is. */
+		if (mathlab && strstr(f[3], WORKBOOK)) continue;
 		if (optional && !command_present(root, str_trim(f[3]))) continue;
 		AppEntry *a  = &g_apps[g_napps++];
 		a->name      = xstrdup(str_trim(f[0]));

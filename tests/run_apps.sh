@@ -46,6 +46,15 @@ printf 'shot launcher-02-sync\ntap 980 75\nshot launcher-03-french\ntap 632 1570
 OUT=$(build/host/launcher --root "$TMP/apps" --data "$TMP/launcher" --sim "$TMP/sync.txt" --shots "$SHOTS" 2> /dev/null)
 [ "$OUT" = "sync/sync.sh" ] || { echo "launcher: Sync gave '$OUT'"; exit 1; }
 [ "$(cat "$TMP/mathlab/data/settings.txt")" = "$(printf 'lang fr\nother 1')" ] || { echo "launcher: language not saved"; exit 1; }
+# the old Math Workbook, still in the list of an updated Kobo, is hidden once Math Lab is there
+mkdir -p "$TMP/mathbook" && touch "$TMP/mathbook/mathbook.sh"
+printf '?Math Workbook (archive)|∑|The old maths app|%s/mathbook/mathbook.sh\nChess|♚|Two players|chess/chess.sh\n' "$TMP" > "$TMP/apps/old.txt"
+cp "$TMP/apps/apps.txt" "$TMP/apps/apps.keep" && cp "$TMP/apps/old.txt" "$TMP/apps/apps.txt"
+count() { build/host/launcher --root "$TMP/apps" --data "$TMP/launcher" --sim "$TMP/close.txt" 2>&1 | sed -n 's/.* \([0-9]*\) app(s).*/\1/p'; }
+[ "$(count)" = 2 ] || { echo "launcher: Math Workbook hidden without Math Lab"; exit 1; }
+touch "$TMP/mathlab/mathlab.sh"
+[ "$(count)" = 1 ] || { echo "launcher: Math Workbook still in the list"; exit 1; }
+mv "$TMP/apps/apps.keep" "$TMP/apps/apps.txt"
 # the debug version adds its own tools, and says what it is
 cp apps/launcher/packaging/debug-apps.txt "$TMP/apps/"
 printf '?Tool|●|A tool|chess/chess.sh --tool\n' >> "$TMP/apps/debug-apps.txt"

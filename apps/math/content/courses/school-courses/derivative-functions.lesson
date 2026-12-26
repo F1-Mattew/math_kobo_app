@@ -3,60 +3,166 @@
 id: derivative-functions
 title: Lesson: derivative functions
 summary: The table of derivatives and the rules
-minutes: 15
+minutes: 26
 
-== read
-title: Derivatives of the usual functions
-The function $f'$, which gives $f'(x)$ for each $x$, is the **derivative function** of $f$.
-- $(c)' = 0$ for a constant $c$
-- $(x)' = 1$ and $(x^2)' = 2x$
-- $(x^n)' = nx^{n-1}$
-- $\left(\frac{1}{x}\right)' = -\frac{1}{x^2}$ and $(\sqrt{x})' = \frac{1}{2\sqrt{x}}$
+== read every
+title: A slope for each $x$
+In the previous chapter, the curve of $x^2$ had a slope of $6$ at $x = 3$. Elsewhere, it has another slope. The table below gives five of them.
 
-== number
+Can you see the pattern? The slope is always **twice** $x$.
+
+The function that gives the slope for each $x$ is called the **derivative function**, written $f'$. Here, $f'(x) = 2x$.
+figure:
+  boxes 1 1 1 1 1 | 1 1
+  left $x$ | slope
+  cells $-1$ | 0 | 1 | 2 | 3 | *$-2$ | *0 | *2 | *4 | *6
+  height 260
+
+== play slopes
+title: Two curves at once
+q: At the top, $f$. At the bottom, the height of the point is the slope of $f$: this is $f'$. Move the point around. What does $f'$ do when $f$ is flat?
+lab: slope-curve
+
+== read square
+title: Why $2x$? A growing square
+$x^2$ is the area of a square of side $x$. We make the side longer by a tiny $h$. The area gains what is in grey:
+- two strips, each of area $x \times h$;
+- a tiny corner, $h \times h$.
+
+We gained $2xh + h^2$. We divide by the step $h$: $2x + h$. When $h$ tends to $0$, $2x$ is left: **the two strips**.
+figure:
+  boxes 4 0.8 | 4 0.8
+  top $x$ | $h$
+  left $x$ | $h$
+  cells $x^2$ | *$xh$ | *$xh$ | *
+  height 380
+
+== read lines
+title: The simplest cases
+- $f(x) = 7$: a flat line. Nothing changes, the slope is $0$.
+- $f(x) = x$: when we move forward by $1$, we climb by $1$. The slope is $1$.
+- $f(x) = 5x$: when we move forward by $1$, we climb by $5$. The slope is $5$.
+
+A line has the same slope everywhere: its derivative is a plain number.
+
+== read cube
+title: And $x^3$? A growing cube
+$x^3$ is the volume of a cube of side $x$. When the side grows by a tiny $h$, we add a thin layer on **three faces**. Each face has an area of $x^2$.
+
+So the volume gains about $3 \times x^2 \times h$. We divide by $h$: $3x^2$.
+
+The pattern is the same each time:
+- $x^2$ gives $2x$: two strips;
+- $x^3$ gives $3x^2$: three faces;
+- $x^n$ gives $nx^{n-1}$: the exponent moves to the front, then goes down by $1$.
+
+== number 2
 q: $f(x) = x^3$. Compute $f'(2)$.
 answer: 12
-why: $f'(x) = 3x^2$, so $f'(2) = 12$.
+hint: First the formula of the slope: the exponent moves to the front, then goes down by $1$.
+hint: $f'(x) = 3x^2$. Replace $x$ by $2$: the square first, then times $3$.
+why: $f'(x) = 3x^2$, so $f'(2) = 3 \times 4 = 12$.
 
-== read
-title: Sums and constant factors
-$$(u + v)' = u' + v' \qquad (ku)' = ku'$$
-So we differentiate a polynomial term by term.
+== read inverse
+title: And $\frac{1}{x}$? A share of cake
+We share a cake between $x$ people. The more people there are, the smaller the share $\frac{1}{x}$: it goes down, so its slope is **negative**.
+$$\left(\frac{1}{x}\right)' = -\frac{1}{x^2}$$
+Let's check at $x = 2$, with a step of $0.01$:
+- $\frac{1}{2} = 0.5$ and $\frac{1}{2.01} \approx 0.4975$: we lost $0.0025$;
+- divided by $0.01$: about $-0.25$;
+- the formula gives $-\frac{1}{2^2} = -0.25$. It is the same.
 
-== steps
+== read 1
+title: The table to keep at hand
+- $(c)' = 0$ for a constant $c$: nothing changes
+- $(x)' = 1$ and $(x^2)' = 2x$
+- $(x^n)' = nx^{n-1}$: the exponent moves to the front and goes down by $1$
+- $\left(\frac{1}{x}\right)' = -\frac{1}{x^2}$: it goes down
+- $(\sqrt{x})' = \frac{1}{2\sqrt{x}}$: it goes up, more and more slowly
+
+Nobody works these out again every time. We understand them once, then we use the table.
+
+== read 3
+title: Sums and numbers in front
+Two taps fill a bath: one gives $3$ litres per minute, the other $2$. Together, the level goes up by $5$ litres per minute. **The speeds add up:**
+$$(u + v)' = u' + v'$$
+Four identical taps fill it four times faster. **The number in front stays in front:**
+$$(ku)' = ku'$$
+So we can differentiate a long expression piece by piece.
+
+== steps 4
 title: Method: $f(x) = 4x^3 - 5x^2 + 2x - 7$
-- $(4x^3)' = 4 \times 3x^2 = 12x^2$.
-- $(-5x^2)' = -10x$ and $(2x)' = 2$.
-- $(-7)' = 0$.
-- $f'(x) = 12x^2 - 10x + 2$.
+- We take each term separately, with its sign.
+- $4x^3$: the $4$ stays in front, $x^3$ gives $3x^2$. We get $4 \times 3x^2 = 12x^2$.
+- $-5x^2$: the $-5$ stays, $x^2$ gives $2x$. We get $-5 \times 2x = -10x$.
+- $2x$: a line of slope $2$. We get $2$.
+- $-7$: a constant. We get $0$.
+- We put it together: $f'(x) = 12x^2 - 10x + 2$.
 
-== read
-title: Products and squares of a block
-- Product: $(uv)' = u'v + uv'$.
-- Square of a block: $(u^2)' = 2uu'$. Do not forget the factor $u'$.
-- In particular $\left((ax + b)^2\right)' = 2a(ax + b)$.
+== lab poly
+q: Your turn, term by term.
+lab: rules
+hint: The number in front stays. The exponent moves to the front and goes down by $1$.
+why: Each term is differentiated on its own, then we add up.
 
-== steps
+== read product
+title: A product is a rectangle
+$u \times v$ is the area of a rectangle. Both sides grow a little, and the area gains two grey strips:
+- the side $u$ gets longer: a strip $u' \times v$;
+- the side $v$ gets longer: a strip $u \times v'$.
+$$(uv)' = u'v + uv'$$
+The corner is so small that it disappears, as with the square. Be careful: so it is **not** $u' \times v'$, which would be the corner alone.
+figure:
+  boxes 4 0.8 | 3 0.7
+  top $u$ | $u'$
+  left $v$ | $v'$
+  cells $uv$ | *$u'v$ | *$uv'$ | *
+  height 360
+
+== read 5
+title: The square of a block
+A block $u$ squared is $u \times u$: the two strips are equal. So
+$$(u^2)' = 2uu'$$
+Where does $u'$ come from? The side of the square is no longer $x$, it is the block. When $x$ moves forward by $1$, the block $3x + 1$ moves forward by $3$: everything goes **three times faster**. $u'$ is this speed of the block.
+
+In particular $\left((ax + b)^2\right)' = 2a(ax + b)$.
+
+== steps test-block
+title: What if we forget $u'$? The test
+- We take $f(x) = (3 - 2x)^2$, at $x = 1$. The block is $1$, and $f(1) = 1$.
+- We move forward by $0.01$: the block is $3 - 2.02 = 0.98$. It moved by $-0.02$, twice as much as $x$, and downwards.
+- $0.98^2 = 0.9604$. We changed by $-0.0396$. Divided by $0.01$: about $-4$.
+- With the rule: $2 \times 1 \times (-2) = -4$. That's right.
+- Without $u'$, we would have found $2$: even the sign would be wrong.
+
+== steps 6
 title: Method: $f(x) = (3 - 2x)^2$
-- $u = 3 - 2x$, so $u' = -2$.
-- $f'(x) = 2(3 - 2x) \times (-2) = -4(3 - 2x)$.
-- $f'(x) = 8x - 12$.
-- Check by expanding: $f(x) = 9 - 12x + 4x^2$, so $f'(x) = -12 + 8x$.
+- The block: $u = 3 - 2x$.
+- Its slope: $u' = -2$. The $3$ does not change, and $-2x$ has a slope of $-2$.
+- $2 \times$ block $\times$ slope of the block: $f'(x) = 2(3 - 2x) \times (-2)$.
+- We group the numbers, $2 \times (-2) = -4$: $f'(x) = -4(3 - 2x)$.
+- We expand: $f'(x) = -12 + 8x$.
+- Check: $f(x) = 9 - 12x + 4x^2$, differentiated term by term, also gives $-12 + 8x$.
 
-== choice
+== choice 7
 q: What is the derivative of $(5x + 1)^2$?
 - [ ] $2(5x + 1)$
 - [x] $10(5x + 1)$
 - [ ] $25x$
 - [ ] $5(5x + 1)$
-why: $2uu'$ with $u = 5x + 1$ and $u' = 5$: $10(5x + 1)$.
+hint: What is the block? How far does it move when $x$ moves by $1$?
+why: $2uu'$ with $u = 5x + 1$ and $u' = 5$: $2 \times 5 \times (5x + 1) = 10(5x + 1)$.
 
-== read
+== read 8
 title: Another letter
-The variable is not always called $x$. In $g(a) = (y_i - a)^2$, the variable is $a$ and $y_i$ is a fixed number: $g'(a) = 2(y_i - a) \times (-1) = -2(y_i - a)$.
+The letter that moves is not always called $x$. Ask yourself just one question: **what moves?** Everything else is a fixed number, like $7$.
 
-== read
-title: Go further
+In $g(a) = (y_i - a)^2$, it is $a$ that moves. $y_i$ is a measurement already made: it does not change.
+- The block is $y_i - a$. When $a$ moves forward by $1$, the block goes down by $1$: $u' = -1$.
+- So $g'(a) = 2(y_i - a) \times (-1) = -2(y_i - a)$.
+
+== read 9
+title: Going further
 Set 1 practises the table and the rules. Set 2 has products, tangents, and the sums of squares of the regression course.
 
-In French, on Yvan Monka's site **maths-et-tiques.fr**: *Cours par thème › Fonctions, suites › Dérivation*.
+On Yvan Monka's site, **maths-et-tiques.fr** (in French): *Cours par thème › Fonctions, suites › Dérivation*.
